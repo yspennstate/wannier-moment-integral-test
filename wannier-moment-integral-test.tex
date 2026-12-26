@@ -1,0 +1,621 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.05in,top=.92in,bottom=.97in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,graphicx,booktabs,longtable,array,xcolor,microtype}
+\usepackage[colorlinks,linkcolor=black,citecolor=black,urlcolor=black,
+ pdftitle={An integral test for localization of generalized Wannier bases},
+ pdfauthor={Yitzchak Shmalo}]{hyperref}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\dd}{\,d}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\renewcommand{\floatpagefraction}{.8}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Ran}{Ran}
+\DeclareMathOperator{\ind}{ind}
+\DeclareMathOperator{\diag}{diag}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{1.8em}
+
+
+
+\raggedbottom
+\title{\vspace{-2.4em}An integral test for localization of generalized Wannier bases}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We characterize the radial moments attainable by orthonormal bases of the range of a planar projection with nonzero Chern marker and exponentially decaying kernel. For a nondecreasing unbounded doubling weight $W\geq1$, we prove that uniformly bounded centered $W$-moments are possible exactly when the reciprocal weight has infinite integral on the plane. In particular one can multiply the second moment by a logarithm, but any larger power of that logarithm forces the marker to vanish. The construction uses a separated family of localized vectors and a sequence of plane rotations. It applies to the entire lowest Landau band under arbitrary sufficiently small bounded electric perturbations.
+\par\smallskip\noindent\emph{Keywords.} Generalized Wannier basis, Chern marker, Landau level, localization.
+\end{abstract}
+
+\section{Introduction, notation and main theorem}\label{sec:test}
+The lowest Landau level admits an orthonormal basis with uniformly bounded centered second moments, although its Chern marker is one. \leavevmode\phantomsection\label{d:line}The example already follows from Bourgain's basis for the space $L^2(\R)$ of square-integrable functions \cite{Bou}. Under the Bargmann transform \cite{Barg}, the two spatial marginals are Gaussian smoothings of the position and frequency densities. Each smoothing adds a fixed variance. We give the details in Section~\ref{sec:landau}.
+
+Bourgain's construction also suggests how to complete a localized orthonormal family. He mixes a small share of one missing direction into each vector of a finite block \cite{Bou}, as described by Huang and Wu \cite[Sections VI.C--D, (VI.27)]{HW}. Here we assign each missing direction its own infinite sequence of centers. The distance of each center from the origin determines how much of the residual vector it can absorb.
+
+For stronger moments the decisive quantity is the integral of the reciprocal weight on the plane. No translation rule is imposed on the basis, even when the projection has translation symmetries.
+
+\leavevmode\phantomsection\label{d:kernel}Let $P$ be an orthogonal projection, $P=P^*=P^2$, on $L^2(\R^2)$ with a measurable kernel satisfying
+\begin{equation}\label{eq:kernel}
+ |P(x,y)|\leq M e^{-\mu |x-y|}\quad\text{almost everywhere},\qquad M,\mu>0 .
+\end{equation}
+We use Lebesgue measure, Euclidean distance and inner products linear in the second argument. We write $P^*$ for the adjoint and $\Ran P$ for the range of $P$.
+\leavevmode\phantomsection\label{d:moment}Let $W\colon[0,\infty)\to[1,\infty)$ be finite, nondecreasing and unbounded, with $W(2r)\leq D_0W(r)$ for $r\geq1$. Write
+\begin{equation}\label{eq:moment}
+ I_W=\int_1^\infty\frac{r\dd r}{W(r)},\qquad
+ m_a(v)=\int_{\R^2} W(|x-a|)|v(x)|^2\dd x .
+\end{equation}
+\leavevmode\phantomsection\label{d:basis}A $W$-localized basis is an orthonormal basis $(w_j)_{j\in J}$ of $\Ran P$ with centers $a_j\in\R^2$ for which $D=\sup_j m_{a_j}(w_j)<\infty$.
+
+\leavevmode\phantomsection\label{d:marker}Write $\mathbf{1}_E$ for the indicator of $E$. For the coordinate multipliers $X,Y$ and $[A,B]=AB-BA$ set
+\begin{equation}\label{eq:marker}
+ B_P=P[[X,P],[Y,P]]P,\qquad
+ C(P)=\lim_{L\to\infty}\frac{2\pi i}{4L^2}\Tr(\chi_L B_P\chi_L),
+\end{equation}
+\leavevmode\phantomsection\label{d:square}where $\chi_L$ is the indicator of $\Lambda_L=(-L,L]^2$. The sign agrees with Lu and Stubbs \cite[Definition 4]{LS}. Section~\ref{sec:flux} proves existence of the limit.
+
+\begin{theorem}\label{thm:test}
+Suppose \eqref{eq:kernel} holds and $C(P)\ne0$. Then $\Ran P$ has a $W$-localized basis if and only if $I_W=\infty$. When it exists, such a basis can be chosen with one vector at each point of a uniformly separated set.
+\end{theorem}
+
+The theorem says that one can bound the second moments uniformly, even with one additional logarithm. \leavevmode\phantomsection\label{d:powers}For $W_p(r)=(1+r^2)\log^p(e+r)$, $p\geq0$, the integral diverges precisely for $p\leq1$, by comparison at infinity with $1/(r\log^p r)$. For $(1+r^2)^s$, $s>0$, the corresponding range is $s\leq1$. Figure~\ref{fig:shells} shows how the extra logarithm changes the contributions from successive scales.
+\begin{figure}[htbp]\centering
+\includegraphics[width=.84\linewidth]{figures/shells.pdf}
+\caption{The integral in \eqref{eq:moment} over $[2^{k-1},2^k]$ for $W_p$. At $p=1$ the contributions tend to zero like $1/k$ and their sum diverges.}\label{fig:shells}
+\end{figure}
+
+Lu and Stubbs \cite[Conjecture 1]{LS} ask whether, for a bounded isolated spectral island of a magnetic Schrödinger operator, the following properties are equivalent.
+\begin{enumerate}
+\renewcommand{\labelenumi}{(\alph{enumi})}
+\item \leavevmode\phantomsection\label{d:exp}There is an exponentially localized basis, with a uniform moment for $e^{2\gamma\langle r\rangle}$ for some $\gamma>0$, where $\langle r\rangle=(1+r^2)^{1/2}$.
+\item There is a basis with a uniform $\langle r\rangle^2$ moment.
+\item The Chern marker exists and vanishes.
+\end{enumerate}
+The definitions in \cite[Definitions 2 and 3]{LS} allow arbitrary centers. The second property implies neither of the others, even for small bounded perturbations of the lowest Landau level. \leavevmode\phantomsection\label{d:threshold}The conjecture of Marcelli, Moscolari and Panati \cite[Conjecture 3.2]{MMP} allows a threshold $s_*\geq1$ and uniformly discrete sites of bounded multiplicity. The example rules out the choice $s_*=1$. Lu and Stubbs proved vanishing for $s>1$ \cite{LS24} and equivalence with exponential localization for $s>5/2$ \cite{LS}. Using the lattice theorem of Bols \cite{Bols}, we obtain the three-way equivalence for every $W$ with $I_W<\infty$ in Section~\ref{sec:bridge}.
+
+Bourgain \cite{Bou} credits Steger with the obstruction for moments of order $2+\varepsilon$ for functions of one real variable, and Meyer with the density argument. Gröchenig and Malinnikova \cite{GM} proved the power obstruction for Riesz bases. Benedetto and Powell \cite{BP} constructed orthonormal bases for conjugate moment exponents. The distinction between a general basis and an orbit of one generating function is essential in the Balian--Low problem, including its magnetic and nonuniform versions \cite{Zak,MP,LMZ}. In particular the argument of Moscolari and Panati \cite[Section 4]{MP} starts with a single generator. The present construction allows the profile to change at every center.
+
+The idea is to estimate how much mass distant basis elements can carry near the origin. A vector near the origin can contribute squared amplitude of order $1/W(r)$ to a vector centered at distance $r$. If the sum of these allowances diverges, successive rotations can incorporate the entire vector in the closed span. If the sum converges, truncating all basis elements about their centers gives an approximation in operator norm. The compressed flux then has index zero. The argument combines the estimates of Rossi and Panati \cite[Lemma 3.3 and Proposition 3.4]{RP} with a diagonal phase comparison due to Bols, Schenker and Shapiro \cite[Proposition 4.3]{BSS} and used for Wannier bases by Bols \cite[Section 8]{Bols}.
+
+Marcelli, Moscolari and Panati \cite[Definition 2.3, Proposition 2.13 and Appendix A]{MMP} identify the continuum Chern marker with a pair index for jointly continuous, exponentially decaying kernels, without covariance or ergodicity. We follow their averaging argument under the almost everywhere bound \eqref{eq:kernel} for measurable kernels. Estimating the area lost in translating a square gives a normalized error of order $\log(2+L)/L$, compared with the $O(L^{-1/2})$ stated in their Appendix~A.
+
+\paragraph{Plan of the paper.} Section~\ref{sec:make} gives the construction. The flux formula and the obstruction follow in Sections~\ref{sec:flux} and~\ref{sec:obstruction}. The Landau band and the zero-marker converse are treated in Sections~\ref{sec:landau} and~\ref{sec:bridge}. The \hyperref[notation]{table of notation} follows the references.
+
+\section{Construction when the integral diverges}\label{sec:make}
+\leavevmode\phantomsection\label{d:constants}We use $c,C,C'$ for positive constants whose values may vary between estimates, independent of the particular centers and the number of rotations. Dependence on the separation will be indicated when needed. Iterating the doubling inequality gives $W(r)\leq C(1+r)^{\log_2 D_0}$.
+
+\begin{proposition}\label{prop:make}
+Assume \eqref{eq:kernel}, $I_W=\infty$ and
+\begin{equation}\label{eq:density}
+ \liminf_{L\to\infty}\frac{1}{4L^2}\Tr(\chi_LP\chi_L)>0 .
+\end{equation}
+There is a $W$-localized basis whose centers have any prescribed minimum separation.
+\end{proposition}
+
+\leavevmode\phantomsection\label{d:trace}The commutators in \eqref{eq:marker} are bounded by Schur's test applied to the coordinate differences times the kernel. The identity $B_P=PB_PP$ therefore gives
+\begin{equation}\label{eq:trace}
+ |\Tr(\chi_LB_P\chi_L)|\leq\norm{B_P}\norm{P\chi_L}_{\mathrm{HS}}^2
+ =\norm{B_P}\Tr(\chi_LP\chi_L),
+\end{equation}
+where $\mathrm{HS}$ denotes the Hilbert--Schmidt norm. Thus nonzero marker implies \eqref{eq:density}.
+
+\subsection{A separated orthonormal family}
+\leavevmode\phantomsection\label{d:columns}Put $g(y)=\norm{P(\cdot,y)}_2^2$. By \eqref{eq:kernel}, $g$ is essentially bounded, and $\Tr(\chi_LP\chi_L)=\int_{\Lambda_L}g(y)\dd y$. Choose $\delta>0$ so the average of $g$ is at least $2\delta$ for all sufficiently large $L$. The part of $\Lambda_L$ where $g\geq\delta$ has area at least $4\delta L^2/\norm{g}_\infty$. Almost every kernel column belongs to $\Ran P$. Indeed, on restriction of the input to each bounded square the identity $P^2=P$ is an equality of Hilbert--Schmidt operators, hence of their kernels almost everywhere. Exhaustion and Fubini give the claim. Remove exceptional columns for both this identity and \eqref{eq:kernel}.
+
+\leavevmode\phantomsection\label{d:packing}Choose a maximal $R$-separated set $A$ in the remaining level set, with $R\geq1$ to be chosen large. Such a set exists by the maximal principle and is countable by packing. Balls of radius $R$ cover the level set, and the open balls of radius $R/2$ are disjoint. \leavevmode\phantomsection\label{d:count}Writing $\#$ for the cardinality of a set, we obtain for all large $t$
+\begin{equation}\label{eq:count}
+ c_R t^2\leq \#\{a\in A:|a|<t\}\leq C_Rt^2 .
+\end{equation}
+For the lower estimate, cover the good part of $\Lambda_{t/4}$ by the balls of radius $R$. Their relevant centers lie within radius $t$ for $t>4R$. This uses only squares centered at the origin.
+
+\leavevmode\phantomsection\label{d:gram}Normalize the columns, writing $v_a=P(\cdot,a)/\sqrt{g(a)}$ and $G_{ab}=\langle v_a,v_b\rangle$. Integrating the product of the exponential bounds and using $|x-a|+|x-b|\geq |a-b|$ gives $|G_{ab}|\leq C e^{-\mu|a-b|/2}$. For matrices take the greater of the absolute row and column sums, each maximized over its free index and weighted by $e^{\mu|a-b|/4}$. The triangle inequality makes this norm submultiplicative, and Schur's test bounds the operator norm by it. Uniformly in $R\ge1$, a shell of radii $n,n+1$ about any point contains at most $C(n+1)^2$ centers. The off-diagonal sums start at distance $R$. Hence the weighted norm of $G-1$ is less than $1/2$ for all sufficiently large $R$ (Figure~\ref{fig:gram}).
+\begin{figure}[htbp]\centering
+\includegraphics[width=.84\linewidth]{figures/gram.pdf}
+\caption{Maximum off-diagonal row sums for a $7$ by $7$ square grid of normalized lowest-level columns. Their overlap has modulus $e^{-d^2/4}$ at distance $d$, by summing the orbitals in \eqref{eq:orb}. Even after weighting by $e^{d/4}$ the sums decrease rapidly.}\label{fig:gram}
+\end{figure}
+
+\leavevmode\phantomsection\label{d:family}The binomial series for $G^{-1/2}$ converges in this norm. The column synthesis operator for $(v_a)$ is bounded since its Gram matrix is bounded. Multiplication on the right by $G^{-1/2}$ gives an orthonormal family with decay rate $\nu=\mu/4$,
+\[
+ e_a=\sum_{b\in A}v_b(G^{-1/2})_{ba},\qquad |e_a(x)|\leq C e^{-\nu|x-a|}.
+\]
+The pointwise bound follows by extracting $e^{-\nu|x-a|}$ and using the weighted column sum. Its span projection $S$ has kernel $\sum_a e_a(x)\overline{e_a(y)}$ bounded by $C e^{-\nu|x-y|/2}$. Indeed half of each exponent yields the displayed decay and packing sums the rest uniformly. Absolute convergence on bounded sets identifies the kernel by testing against bounded functions of compact support.
+
+\leavevmode\phantomsection\label{d:complement}Apply $P-S$ to a countable total set of bounded compactly supported functions and orthonormalize in order, discarding dependencies. Denote the resulting basis of $\Ran(P-S)$ by $(f_m)$. It may be finite or empty. Each $f_m$ is a finite combination of images of compactly supported functions. Thus it has exponential decay at infinity and $m_0(f_m)<\infty$, with no uniformity in $m$.
+
+\subsection{Dividing the centers among the missing vectors}
+\leavevmode\phantomsection\label{d:annuli}For any $b>1$, monotonicity bounds the integral over $[b^n,b^{n+1}]$ between $(b^2-1)b^{2n}/2$ times the two endpoint reciprocals. The two series differ by a shift and a constant factor. Thus
+\begin{equation}\label{eq:series}
+ I_W=\infty\quad\Longleftrightarrow\quad
+ \sum_{n\geq0}\frac{b^{2n}}{W(b^n)}=\infty .
+\end{equation}
+Choose $b$ with $c_Rb^2>C_R$. By \eqref{eq:count}, the annulus $t\leq |a|<bt$ has at least $(c_Rb^2-C_R)t^2$ centers for large $t$. Using its outer radius to estimate each reciprocal gives $\sum_{a\in A}1/W(|a|)=\infty$.
+
+Order $A$ by nondecreasing radius. In round $n$, give each existing $f_m$ with $m\leq n$ the next finite block of centers whose reciprocal sum reaches one. Removing any finite prefix leaves a divergent sum. Each $f_m$ therefore receives a disjoint subsequence with divergent sum. In that subsequence omit a finite initial segment so that all subsequent radii $r=|a|$ satisfy
+\begin{equation}\label{eq:start}
+ r\geq1,\qquad W(r)\geq m_0(f_m).
+\end{equation}
+Only finitely many terms fail \eqref{eq:start} because $W$ is unbounded and $A$ is locally finite. Keep $e_a$ unchanged at every unused center, including the omitted ones. If the complement is empty, the family $(e_a)$ already suffices.
+
+\subsection{Rotations and completeness}
+\leavevmode\phantomsection\label{d:rotation}In one subsequence start with $u=f_m$. At the next center $a$ put
+\begin{equation}\label{eq:rot}
+ s_a=\frac{1}{2\sqrt{W(|a|)}},\quad c_a=\sqrt{1-s_a^2},\quad
+ w_a=c_ae_a+s_a u,\qquad u'=c_a u-s_a e_a .
+\end{equation}
+Keep $w_a$ and use $u'$ as the next $u$. At every finite stage the outputs and the residual form an orthonormal basis of the inputs used so far. Distinct subsequences act in perpendicular spaces. Figure~\ref{fig:rotation} displays one finite change of basis.
+
+\leavevmode\phantomsection\label{d:finite}To see the connection with Bourgain's finite blocks \cite[Section VI.C, (VI.27)]{HW}, number the steps from $1$ to $N$ and temporarily take $s_j=\lambda/\sqrt{1-(j-1)\lambda^2}$ with $\lambda>0$ and $N\lambda^2<1$. Then $c_j^2=(1-j\lambda^2)/(1-(j-1)\lambda^2)$, so the coefficient of $f_m$ in each output is $s_j\prod_{k<j}c_k=\lambda$. With the radial choice in \eqref{eq:rot}, the coefficients need no longer be equal, and completeness depends on the infinite product.
+\begin{figure}[htbp]\centering
+\includegraphics[width=.84\linewidth]{figures/rotation.pdf}
+\caption{Ten rotations with $W(r)=1+r^2$ and radii $\sqrt{k}$, $1\leq k\leq10$. Squares denote positive coefficients and circles negative ones. Symbol size increases with magnitude. The last bar is the part of the squared norm of $f$ still missing from the output span.}\label{fig:rotation}
+\end{figure}
+
+The distance of $f_m$ from the finite output span equals its coefficient in the residual in absolute value, namely $\prod c_a$. For a fixed $e_a$, once used, the distance equals $s_a$ times the product of all subsequent cosines so far. Every tail product tends to zero since $\log c_a\leq-s_a^2/2$ and $\sum s_a^2=\infty$ in each subsequence. The closed span thus contains every input. In contrast, if the sum were finite, then $\log c_a\geq-s_a^2$ for $s_a^2\leq1/4$ would leave $f_m$ at positive distance from the closed span. Figure~\ref{fig:products} illustrates the distinction near the critical weight.
+\begin{figure}[htbp]\centering
+\includegraphics[width=.84\linewidth]{figures/products.pdf}
+\caption{Squared distance of the first input after $k$ shells, with $4^j$ rotations at radius $2^j$ in shell $j$ and weight $W_p$. These are model counts for the product, without a spatial packing assumption. For $p=1$ the decay is only a power of $k$, although the radius is exponential in $k$.}\label{fig:products}
+\end{figure}
+
+\subsection{Uniform control of the moment}
+\leavevmode\phantomsection\label{d:cost}At a step of radius $r$, the incoming unit vector is a combination of $f_m$ and earlier $e_d$ with $|d|\leq r$. On $|x|\leq2r$ its contribution to $m_a(u)$ is at most $W(3r)\leq D_0^2W(r)$. On $|x|>2r$ we have $W(|x-a|)\leq D_0W(|x|)$. The $f_m$ term costs at most $D_0 W(r)$ by \eqref{eq:start}. The squared modulus of the sum of the other terms is at most
+\[
+ C\sum_{\substack{d\in A\\|d|\leq r}} e^{-2\nu |x-d|}
+ \leq C e^{-\nu |x|/2}\sum_{d\in A}e^{-\nu |x-d|}
+ \leq C' e^{-\nu |x|/2}.
+\]
+The first inequality uses Cauchy--Schwarz and the unit sum of squared coefficients including the $f_m$ term. The next uses $|x-d|\geq |x|/2$, and the last follows by packing. The exponential is integrable against $W(|x|)$. Adding the two parts with the squared triangle inequality gives $m_a(u)\leq C W(r)$. Thus
+\[
+ m_a(w_a)\leq2m_a(e_a)+2s_a^2m_a(u)\leq C .
+\]
+The uniform bound on $m_a(w_a)$ proves Proposition~\ref{prop:make}. The lower count in \eqref{eq:count} can have an arbitrarily small constant. Completeness does not require the number of centers in a large square to approximate its local trace.
+
+\section{Flux and the Chern marker}\label{sec:flux}
+\leavevmode\phantomsection\label{d:phase}Identify the plane with $\C$. For $a\in\R^2$ let $F_a$ be multiplication by $(x-a)/|x-a|$, with value one at $a$, and put
+\[
+ T_a=PF_aP|_{\Ran P},\qquad Q_a=F_aPF_a^*,\qquad D_a=P-Q_a .
+\]
+We use the Fredholm index $\ind T=\dim\ker T-\dim\ker T^*$.
+\begin{proposition}\label{prop:flux}
+Under \eqref{eq:kernel}, $T_a$ is Fredholm and the limit in \eqref{eq:marker} exists with $C(P)=-\ind T_a$ for every $a$.
+\end{proposition}
+For Marcelli, Moscolari and Panati \cite[(2.15)--(2.17), Proposition 2.13 and Appendix A]{MMP}, the flux at the origin is $F_0$ and the pair index counts the multiplicity of $+1$ minus that of $-1$ for $P-F_0PF_0^*$. This gives the minus sign in \eqref{eq:pair}. We use the relative index formula of Avron, Seiler and Simon \cite{ASS} and justify the trace integrals by truncation, since \eqref{eq:kernel} gives no values on the diagonal.
+
+\subsection{The difference of the projections}
+\leavevmode\phantomsection\label{d:blocks}Partition the plane into cells $E_n=n+[0,1)^2$, $n\in\Z^2$. For displacement $h\in\Z^2$, the block of $D_a$ from $E_n$ to $E_{n+h}$ has Hilbert--Schmidt norm bounded by
+\begin{equation}\label{eq:block}
+ C e^{-c|h|}\frac{1+|h|}{1+|n-a|}.
+\end{equation}
+Indeed $|F_a(x)-F_a(y)|\leq\min(2,2|x-y|/|y-a|)$ for $y\ne a$, by adding and subtracting $(x-a)/|y-a|$ away from the singularity. Use the bound two when $|n-a|\leq 3$. \leavevmode\phantomsection\label{d:schatten}For fixed $h$, the blocks have pairwise orthogonal domains and pairwise orthogonal ranges. Thus their cubed Schatten $\mathcal S_3$ norms add, where the cubed norm is the sum of cubes of singular values. Each norm is at most the Hilbert--Schmidt norm. Since $\sum_n(1+|n-a|)^{-3}<\infty$, summing the resulting norms over $h$ gives $D_a\in\mathcal S_3$.
+
+Now $[P,F_a]=D_a F_a$ is compact, so $T_a^*$ is an inverse modulo compact operators. Also $(F_a-F_b)P$ is compact for any two flux points. On bounded output sets it is Hilbert--Schmidt, and the multiplier tends uniformly to zero at infinity. Hence the index is independent of $a$.
+
+The operator $P+Q_a-1$ anticommutes with $D_a$ and its square is $1-D_a^2$. It identifies the two eigenspaces at opposite eigenvalues of absolute value strictly between zero and one. At $+1$ the eigenspace is $\Ran P\cap\ker Q_a=\ker T_a^*$, and at $-1$ it is $\ker P\cap\Ran Q_a=F_a\ker T_a$. These eigenspace identities follow by taking expectations of the two projections in a unit eigenvector. Therefore
+\begin{equation}\label{eq:pair}
+ \Tr D_a^3=-\ind T_a .
+\end{equation}
+
+\subsection{The triangle integral}
+\leavevmode\phantomsection\label{d:triangle}For vertices $x,y,z$ put $r=y-x$, $t=z-x$, and denote the oriented planar determinant by $\wedge$. Take cyclic order $x,y,z,x$ in
+\[
+ K_a(x,y,z)=\prod_{\mathrm{cyc}}(1-F_a(x)\overline{F_a(y)}).
+\]
+Outside the disk $|x-a|\leq 2(1+|r|+|t|)$ the phase estimate applies to each factor with denominator at least $|x-a|/2$. Inside, the trivial bound eight suffices. Thus
+\begin{equation}\label{eq:major}
+ |K_a(x,y,z)|\leq C\frac{(1+|r|+|t|)^3}{(1+|x-a|)^3}.
+\end{equation}
+The area identity of Connes and Avron, Seiler and Simon \cite{Con,ASS}, in the normalization of \cite[Lemma 4.4]{ASS}, reads
+\begin{equation}\label{eq:area}
+ \int_{\R^2}K_a(x,y,z)\dd a=2\pi i\,r\wedge t .
+\end{equation}
+
+\leavevmode\phantomsection\label{d:stokes}Write $\nabla_a$ for the gradient in the flux point. To check the sign, expand the product. The three phase ratios have product one and each pair multiplies to the conjugate of the third. Thus
+\[
+ K_a=2i\sum_{\mathrm{cyc}}\nabla_a|a-x|\wedge\nabla_a|a-y| .
+\]
+Integrate over a disk of radius $R$ with small disks about the distinct vertices removed. Stokes' theorem turns each term before the factor $2i$ into $\oint |a-x|\dd |a-y|$. The inner boundaries contribute zero in the limit by boundedness of the gradients. On the counterclockwise circle $a=Rn$, subtract $R$ from the first factor, since the differential integrates to zero. The factors converge uniformly to $-x\cdot n$ and $-y\cdot dn$ in the angular parametrization. The resulting integral is $\pi x\wedge y$. Summing cyclically gives \eqref{eq:area}. Only the full cyclic sum needs to be absolutely integrable, as ensured by \eqref{eq:major}. Figure~\ref{fig:area} shows the effect of orientation.
+\begin{figure}[htbp]\centering
+\includegraphics[width=.84\linewidth]{figures/area.pdf}
+\caption{Disk integrals in \eqref{eq:area} divided by $2\pi i$, evaluated on the boundary for $(0,1,i)$, its translate by $1+i/2$, and its reversal. Translation changes the finite-radius values. Reversing the vertices changes the sign.}\label{fig:area}
+\end{figure}
+
+\subsection{Averaging the flux point}
+Following Marcelli, Moscolari and Panati \cite[Appendix A]{MMP}, we average over flux points in a square and move the cutoff from the flux point $a$ to the first vertex $x$. This permits integration over the whole flux plane in \eqref{eq:area}.
+The trace of $D_a^3$ equals
+\[
+ \int_{(\R^2)^3} K_a(x,y,z) P(x,y)P(y,z)P(z,x)\dd x\dd y\dd z .
+\]
+Indeed on bounded cutoffs this is the Hilbert--Schmidt trace formula. The doubly cut off operators converge in $\mathcal S_3$ by finite-rank approximation, so their cubes converge in trace norm by Schatten Hölder. In the integral, \eqref{eq:major} times $C e^{-c(|r|+|t|)}$ gives an integrable majorant for fixed $a$.
+
+\leavevmode\phantomsection\label{d:average}Integrate over $a\in\Lambda_L$. In the fourfold integral replace $\chi_L(a)$ by $\chi_L(x)$. At fixed displacement $b=a-x$ the integral of the absolute cutoff difference over $x$ is the area of the symmetric difference of two squares. It is bounded by $C\min(L^2,L|b|)$, as follows by translating in each coordinate separately (Figure~\ref{fig:squares}). Integrating first in $r,t$ in the majorant, we bound the total error by
+\begin{equation}\label{eq:bdry}
+ C\int_{\R^2}\frac{\min(L^2,L|b|)}{(1+|b|)^3}\dd b
+ \leq C' L\log(2+L),\qquad L\geq1 .
+\end{equation}
+The radial integral up to $L$ is $O(L\log(2+L))$ and the part beyond $L$ is $O(L)$. Thus the error after division by $4L^2$ is $O(\log(2+L)/L)$. Both cutoffs separately give absolute integrability for fixed $L$.
+\begin{figure}[htbp]\centering
+\includegraphics[width=.84\linewidth]{figures/squares.pdf}
+\caption{Area of the symmetric difference divided by $4L^2$ against $|b|/L$. The overlap has side lengths $\max(0,2L-|b_j|)$. The bound $\min(2,\sqrt{2}|b|/L)$ suffices in \eqref{eq:bdry}.}\label{fig:squares}
+\end{figure}
+
+We may now integrate in $a$ using \eqref{eq:area}. The result is $2\pi i\,\Tr(\chi_L B_P\chi_L)$. To see this, the coordinate commutators are off diagonal with respect to $P$, so their commutator commutes with $P$ and the final $P$ in $B_P$ can be dropped. For the domain assertion, $P$ preserves each coordinate domain by the bounded commutator estimate first on compactly supported functions and then by graph closure. Thus the identities with $P^2$ hold on a core and extend by boundedness. The remaining kernel product has determinant $(y-z)\wedge(z-x)=r\wedge t$. Its two end factors with cutoffs are Hilbert--Schmidt and the middle factor is bounded. Absolute integrability follows from exponential decay. Dividing \eqref{eq:pair} averaged over the square by $4L^2$ and using \eqref{eq:bdry} proves Proposition~\ref{prop:flux}.
+
+\section{The obstruction for a finite integral}\label{sec:obstruction}
+We adapt the truncation argument of Rossi and Panati \cite[Proposition 3.4]{RP}. The moment bound controls each column separately. To compare Fredholm indices we need an estimate uniform over all linear combinations.
+\begin{proof}[Proof of Theorem~\ref{thm:test}]
+Suppose $I_W<\infty$ and let $(w_j)$ be a $W$-localized basis. We will approximate its synthesis operator by operators whose columns have uniformly bounded support radii.
+
+\leavevmode\phantomsection\label{d:tail}Choose $d$ with $D/W(d)<1/2$. Every vector centered in a given unit square has at least half its squared mass in the $d$-enlargement. The sum of these masses is bounded by the local trace on the enlargement, at most its area times $\norm g_\infty$. Thus the number of centers in a unit square, counted with multiplicity, is uniformly bounded. Consequently
+\begin{equation}\label{eq:tail}
+ H(R)=\sup_{x\in\R^2}\sum_{j:\,|x-a_j|>R}\frac1{W(|x-a_j|)}
+ \to0 .
+\end{equation}
+\leavevmode\phantomsection\label{d:dyadic}Indeed the shell $2^k\leq|x-a_j|<2^{k+1}$ contains at most $C4^k$ centers for $k\geq0$, uniformly in $x$, so \eqref{eq:series} with $b=2$ gives a convergent majorant. Figure~\ref{fig:tail} shows the effect of a finite outer cutoff.
+\begin{figure}[htbp]\centering
+\includegraphics[width=.84\linewidth]{figures/tail.pdf}
+\caption{Reciprocal sums for $W_p$ on $\Z^2$ with $R<|a|\leq800$. The sums decrease over the displayed range $1\leq R\leq500$. The $20$ sites with $|a|=800$ contribute up to the last jump, at $R=800$. For $R\geq800$ the sums are zero. The bound in \eqref{eq:tail} must hold independently of the outer radius.}\label{fig:tail}
+\end{figure}
+
+\leavevmode\phantomsection\label{d:synthesis}Let $U\colon\ell^2(J)\to L^2(\R^2)$ synthesize the basis, and define $U_R$ on finite sequences by replacing $w_j$ by $\mathbf{1}_{\{|x-a_j|\leq R\}}w_j$. For any finitely supported $\alpha$, pointwise Cauchy--Schwarz gives
+\[
+ |((U-U_R)\alpha)(x)|^2
+ \leq H(R)\sum_j|\alpha_j|^2W(|x-a_j|)|w_j(x)|^2 .
+\]
+Integration gives $\norm{U-U_R}^2\leq D H(R)$ and in particular bounded extension of $U_R$. This estimate controls simultaneous truncation of all columns.
+
+\leavevmode\phantomsection\label{d:diagonal}Following the phase comparison in \cite[Proposition 4.3]{BSS} and \cite[Section 8]{Bols}, put $V_a=\diag(F_a(a_j))$ on $\ell^2(J)$. For fixed $R$, the columns of $F_aU_R-U_R V_a$ are supported on balls of radius $R$ with bounded overlap. For $|a_j-a|>2R$ their norms are at most $2R/|a_j-a|$. On any tail of columns, pointwise Cauchy--Schwarz bounds its operator norm by the square root of the overlap bound times the largest column norm on the tail. Deleting centers in successively larger disks therefore gives norm convergence of finite-rank approximations. Passing to the limit in $R$ shows $F_aU-UV_a$ is compact. Hence $U^*T_a U$ is a compact perturbation of the unitary $V_a$ and has index zero. Proposition~\ref{prop:flux} gives $C(P)=0$. Together with \eqref{eq:trace} and Proposition~\ref{prop:make} this proves Theorem~\ref{thm:test}. An exponential moment implies every polynomial moment, so it too forces zero marker.
+\end{proof}
+
+\section{The lowest Landau band}\label{sec:landau}
+The lowest Landau level furnishes a spectral projection within the hypotheses of the localization conjecture. Its index persists along a path of bounded perturbations.
+\subsection{Stability of the index}
+\leavevmode\phantomsection\label{d:model}In units with magnetic field one, consider
+\begin{equation}\label{eq:mag}
+ H_\tau=(i\nabla+(-x_2,x_1)/2)^2+\tau V,\qquad
+ V\in L^\infty(\R^2;\R),\quad \norm V_\infty<1,\quad 0\leq\tau\leq1 .
+\end{equation}
+\leavevmode\phantomsection\label{d:spectrum}Write $P_\tau$ for the spectral projection inside the circle $|\zeta-1|=1$. The subscript on $P_\tau$ denotes the electric coupling.
+\begin{corollary}\label{cor:landau}
+For every $\tau$ in \eqref{eq:mag}, the marker satisfies $C(P_\tau)=1$. The range has a $W_p$-localized basis exactly for $0\leq p\leq1$. In particular $P_1$ satisfies (b) of Lu and Stubbs \cite[Conjecture 1]{LS} and fails both (a) and (c).
+\end{corollary}
+\begin{proof}
+We first check that the spectral island stays isolated. Then we compute the flux index at zero coupling and use its stability along the path.
+A gauge change to $(0,x_1)$ followed by Fourier transform in $x_2$ gives translated one-dimensional harmonic oscillators, so the clean spectrum is $\{2n+1:n=0,1,\ldots\}$. The circle has distance at least one from that spectrum. The resolvent Neumann series therefore converges uniformly on it for all $\tau$, and contour integration gives a norm-continuous path of projections. The spectrum lies within $\norm V_\infty$ of the clean levels by the same estimate. Thus the enclosed spectral part is bounded and separated by a gap of at least $2(1-\norm V_\infty)$. The smooth vector potential is locally fourth-power integrable, its divergence vanishes and the bounded scalar potential is uniformly locally square integrable. Lu and Stubbs \cite[Proposition 1.1]{LS} therefore give the exponential kernel bound \eqref{eq:kernel} for every $\tau$.
+
+\leavevmode\phantomsection\label{d:orb}Write $z=x_1+ix_2$ and $\partial_{\overline z}=(\partial_{x_1}+i\partial_{x_2})/2$. In the original gauge $H_0-1$ factors as the adjoint times the operator $-2i(\partial_{\overline z}+z/4)$. The identity holds first on smooth compactly supported functions and then for the closed quadratic form. Thus every lowest-level state is $e^{-|z|^2/4}$ times an entire function, by the distributional Cauchy--Riemann equation. Conversely the Gaussian monomials solve the equation and belong to the operator domain. Angular orthogonality, followed by radial integration of the nonnegative squared power-series terms, gives the orthonormal basis
+\begin{equation}\label{eq:orb}
+ \phi_n(z)=\frac{z^n e^{-|z|^2/4}}{\sqrt{2\pi\,2^n n!}},\qquad n=0,1,\ldots .
+\end{equation}
+\leavevmode\phantomsection\label{d:shift}Multiplication by $F_0$ raises the angular degree by one. Projection back to the level gives a weighted shift with coefficients $\beta_n$,
+\[
+ P_0F_0\phi_n=\beta_n\phi_{n+1},\qquad
+ \beta_n=\frac{\Gamma(n+3/2)}{\sqrt{n!(n+1)!}}>0 ,
+\]
+by substituting $|z|^2/2$ in the radial integral (Figure~\ref{fig:shift}). The compression is Fredholm by Proposition~\ref{prop:flux}, so its range is closed. Its kernel is zero and the orthogonal complement of its range is spanned by $\phi_0$. Hence the index is $-1$.
+\begin{figure}[htbp]\centering
+\includegraphics[width=.84\linewidth]{figures/shift.pdf}
+\caption{The first 36 weights of the compressed flux. Every forward step survives the projection. The missing degree zero accounts for the cokernel.}\label{fig:shift}
+\end{figure}
+
+One can also read the sign directly from the coordinates. Compressed multiplication by $z$ raises degree with coefficient $\sqrt{2(n+1)}$, and its adjoint lowers degree. Expanding on the span of \eqref{eq:orb} gives
+$B_{P_0}=[P_0XP_0,P_0YP_0]=-iP_0$ there, since $X$ and $Y$ commute before compression. Boundedness of $B_{P_0}$ and $\sum_n|\phi_n(z)|^2=1/(2\pi)$ then give $C(P_0)=1$.
+
+The operators $P_\tau F_0P_\tau+1-P_\tau$ form a norm-continuous Fredholm path on the fixed ambient space. Each acts as the identity on the orthogonal complement of the corresponding range. Their index stays $-1$. Proposition~\ref{prop:flux} gives marker one along the path, and Theorem~\ref{thm:test} gives the asserted range of logarithmic exponents.
+\end{proof}
+For instance $V$ may take arbitrary values in $[-1/2,1/2]$ on the unit cells. The assertion concerns the range of the entire spectral island and makes no assertion about localization of eigenfunctions within it.
+
+\subsection{Bourgain's basis in the lowest level}
+Here is a direct derivation of the unperturbed second-moment assertion. Bourgain \cite{Bou} constructed an orthonormal basis of $L^2(\R)$ for which both centered second moments, in position and in frequency, are uniformly bounded. See also \cite[(1.1)]{GM} and \cite[Section VI]{HW}.
+\leavevmode\phantomsection\label{d:barg}Use the convention $\widehat f(v)=\int f(t)e^{-2\pi ivt}\dd t$ and the unit Gaussian $h(t)=2^{1/4}e^{-\pi t^2}$. Write $\mathcal B$ for the following form of the Bargmann transform \cite{Barg}.
+\begin{align*}
+ S_hf(u,v)&=\int_\R f(t)h(t-u)e^{-2\pi ivt}\dd t,\\
+ \mathcal B f(z)&=(2\pi)^{-1/2}e^{i\pi uv}S_hf(u,v),
+ \qquad z=\sqrt{2\pi}(u-iv).
+\end{align*}
+\leavevmode\phantomsection\label{d:marginal}Plancherel in $v$ and in $u$, respectively, gives the marginals
+\[
+ \int |S_h f(u,v)|^2\dd v=(|f|^2*|h|^2)(u),\qquad
+ \int |S_h f(u,v)|^2\dd u=(|\widehat f|^2*|\widehat h|^2)(v).
+\]
+Here $*$ denotes convolution. \leavevmode\phantomsection\label{d:dual}For the second identity take the Fourier transform in $u$ to get $\widehat f(v+\xi)\widehat h(-\xi)$ at frequency $\xi$. As $d^2z=2\pi\dd u\dd v$, the map $\mathcal B$ is isometric. Multiplying the image by $e^{|z|^2/4}$ leaves a constant times
+\[
+ e^{-z^2/4}\int f(t)e^{-\pi t^2+\sqrt{2\pi}zt}\dd t ,
+\]
+which is entire by Gaussian domination on compact subsets. Thus the image lies in the lowest level.
+
+For any orthonormal basis of the input space, Parseval applied at each $(u,v)$ to the modulated translated unit Gaussian gives the sum of squared image moduli $1/(2\pi)$. The closed image therefore has the same local trace as $P_0$ on every bounded square, by Tonelli and \eqref{eq:orb}. The difference of the two nested projections is a projection with zero local trace. Its product with each square indicator has zero Hilbert--Schmidt norm, so the difference vanishes.
+
+\leavevmode\phantomsection\label{d:centers}Both Gaussian densities are even with variance $1/(4\pi)$. For a unit vector $f$ and position and frequency centers $u_0,v_0$, the moment of $\mathcal B f$ about $\sqrt{2\pi}(u_0-iv_0)$ with weight $r^2$ is therefore
+\[
+ 2\pi\left(\int (t-u_0)^2|f(t)|^2\dd t+
+ \int (v-v_0)^2|\widehat f(v)|^2\dd v\right)+1 .
+\]
+Figure~\ref{fig:marginal} illustrates the added variance. Applying the identity to Bourgain's basis gives (b) directly.
+\begin{figure}[htbp]\centering
+\includegraphics[width=.84\linewidth]{figures/marginal.pdf}
+\caption{Gaussian smoothing of the equally weighted mixture of $|h|^2$ translated by $1$ and $-1$. The change in the second moment is $1/(4\pi)$, independently of the separation of the peaks.}\label{fig:marginal}
+\end{figure}
+
+\section{Zero marker and exponential localization}\label{sec:bridge}
+We now use the following result of Bols \cite[Definition 2.1 and Theorem 2.3]{Bols}. For an exponentially local projection on $\ell^2(\Z^2;\C^N)$ with finite $N$, vanishing of the lattice flux index is equivalent to an orthonormal basis of the range with a uniform pointwise exponential bound about its centers. We need the implication from zero index.
+
+\begin{corollary}\label{cor:zero}
+Assume the exponential kernel bound $|P(x,y)|\leq M e^{-\mu|x-y|}$ and $I_W<\infty$. Then $C(P)=0$ if and only if $\Ran P$ has an exponentially localized basis, or equivalently a $W$-localized basis.
+\end{corollary}
+Exponential localization implies the $W$ bound by polynomial growth, and Section~\ref{sec:obstruction} proves the implication from that bound to zero marker. To obtain the remaining implication we reduce the cell dimension while preserving the flux index.
+
+\subsection{Finite-dimensional approximation in each cell}
+\leavevmode\phantomsection\label{d:cells}In each cell $E_m$ of Section~\ref{sec:flux}, retain the first $N$ left singular vectors of $\mathbf{1}_{E_m}P$, padding with orthonormal vectors in the cell if necessary. Let $J_N$ take their coefficients in $\ell^2(\Z^2;\C^N)$ and let $E=J_N^*J_N$. The Hilbert--Schmidt norms of the cell restrictions are uniformly bounded by integration of $M^2e^{-2\mu|x-y|}$ over the input plane and output cell, so the $(N+1)$st singular value is at most $C/\sqrt{N+1}$. For the block from $E_n$ to $E_m$ this gives
+\begin{equation}\label{eq:loss}
+ \norm{((1-E)P)_{mn}}\leq
+ \min\{C/\sqrt{N+1},\,C'e^{-c|m-n|}\}.
+\end{equation}
+The second bound uses the original kernel and contraction within each cell. The minimum summed in the displacement tends to zero by dominated convergence. The block Schur test gives $\norm{(1-E)P}<1/2$ for some finite $N$. Figure~\ref{fig:cells} shows why both estimates enter the argument.
+\begin{figure}[htbp]\centering
+\includegraphics[width=.84\linewidth]{figures/cells.pdf}
+\caption{The minimum in \eqref{eq:loss} with $C=C'=1$ and $c=1/2$. A small uniform bound on individual blocks would give no control over an infinite row sum without decay in the displacement.}\label{fig:cells}
+\end{figure}
+
+\subsection{An exponentially local partial isometry}
+The coefficient map is bounded below on the range of the projection. Its polar decomposition corrects the loss of norm in the discarded directions.
+\leavevmode\phantomsection\label{d:polar}Put
+\[
+ K=P(1-E)P,\qquad A_0=J_NP(1-K)^{-1/2},\qquad Q=A_0A_0^* .
+\]
+Since $\norm K=\norm{(1-E)P}^2<1/4$, $K=PKP$ and $PEP=P-K=P(1-K)$, it follows that $A_0^*A_0=P$ and $Q$ is an orthogonal projection.
+
+\leavevmode\phantomsection\label{d:interpolate}The weighted row and column norm used in Section~\ref{sec:make}, now with block operator norms and weight $e^{\eta|m-n|}$, is finite for $P$ for any $0<\eta<\mu$, since $\norm{P_{mn}}\leq M e^{\mu\sqrt{2}}e^{-\mu|m-n|}$. The operator $E$ is cell diagonal, so the norm of $K$ in this algebra is bounded by some $M_0\geq1$. For every integer $j\geq0$,
+\[
+ \norm{(K^j)_{mn}}\leq \min\{4^{-j},M_0^j e^{-\eta|m-n|}\}
+ \leq (4^{-(1-\theta)}M_0^\theta)^j e^{-\theta\eta|m-n|}.
+\]
+Choose $0<\theta<1$ sufficiently small that the parenthesis is less than one. The binomial coefficients of $(1-t)^{-1/2}$ are bounded by one, so the inverse square root has exponential block decay. Summing with a smaller exponent restores the weighted row and column bound. Products and adjoints preserve that bound, hence $A_0$ and $Q$ are exponentially local.
+
+\subsection{Transfer of the index and the basis}
+\leavevmode\phantomsection\label{d:lattice}Fix $a\notin\Z^2$ and let $F_a^{\mathrm{lat}}$ multiply by $F_a(m)$ at site $m$. Then
+\[
+ F_a^{\mathrm{lat}} A_0-A_0F_a\quad\text{is compact}.
+\]
+Indeed for each fixed displacement $m-n$ the corresponding blocks have finite-dimensional output and norm at most
+\[
+\norm{(A_0)_{mn}}\sup_{x\in E_n}|F_a(m)-F_a(x)|,
+\]
+which tends to zero at infinity. The direct sum along each displacement is compact and the sum over displacements converges in norm by exponential decay. Compressing on the two sides gives a compact difference between $QF_a^{\mathrm{lat}}Q A_0$ and $A_0PF_aP$. Since $A_0$ is unitary between the two ranges, the compressed indices agree. In particular $C(P)=0$ implies vanishing of the lattice invariant, independently of the convention for its sign.
+
+\leavevmode\phantomsection\label{d:pull}By Bols's theorem there is an orthonormal basis $(v_j)$ of $\Ran Q$ with $|v_j(m)|\leq C e^{-c|m-a_j|}$. Applying $A_0^*$ gives an orthonormal basis of $\Ran P$. For some $c'>0$,
+\[
+ \norm{\mathbf{1}_{E_n} A_0^*v_j}_2
+ \leq C\sum_{m\in\Z^2} e^{-c|m-n|}e^{-c|m-a_j|}
+ \leq C'e^{-c'|n-a_j|},
+\]
+after decreasing $c$ to a common rate. One may take $c'=c/2$ by extracting half the exponent before summation. Since $\langle |x-a_j|\rangle\leq 1+\sqrt2+|n-a_j|$ in $E_n$, the squared cell norms sum with the exponential weight for any $0<\gamma<c'$, uniformly in $j$. This proves Corollary~\ref{cor:zero}. Rounding the centers to lattice sites changes the moments by a bounded factor and gives bounded multiplicities by the local trace argument of Section~\ref{sec:obstruction}.
+
+\section{Open problems}\label{sec:scope}
+How much does it cost to prescribe the centers? Proposition~\ref{prop:make} permits arbitrarily large separation. By packing and \eqref{eq:density}, one can arrange that the number of centers in $\Lambda_L$ is less than half of $\Tr(\chi_LP\chi_L)$ for all large $L$. Completeness forces the balance to come from outside.
+
+The construction also gives a test for a prescribed set $A$. Suppose that for each $a\in A$ the column $P(\cdot,a)$ belongs to $\Ran P$, satisfies \eqref{eq:kernel} almost everywhere in $x$ and has $g(a)\geq\delta>0$. For sufficiently large separation the Gram estimate of Section~\ref{sec:make} applies. The only use of the lower count in \eqref{eq:count} is to obtain $\sum_{a\in A}1/W(|a|)=\infty$. Given this divergence, \eqref{eq:rot} gives one vector per site, retaining $e_a$ at unused sites. Conversely, when $C(P)\ne0$ and $W=W_0$, no uniformly separated subset of a line suffices. Each shell $2^k\leq|x-a|<2^{k+1}$ contributes at most $C2^{-k}$ to the sum in \eqref{eq:tail}, so Section~\ref{sec:obstruction} applies.
+
+\leavevmode\phantomsection\label{d:area-lattice}Consider the clean lowest Landau level. Let $A$ be a lattice through the origin with cell area $\sigma>2\pi$, and write $A_\sigma=\sqrt{\sigma}\,\Z^2$ for the square lattice.
+\leavevmode\phantomsection\label{d:optimum}For $p=0,1$ take the infimum over orthonormal bases of $\Ran P_0$ with one vector $w_a$ at each $a\in A$, and put
+\[
+ \mathcal M_p(A)=\inf_{(w_a)}\ \sup_{a\in A}m_a(w_a),
+ \qquad W=W_p.
+\]
+
+Both infima are finite. Indeed, summing \eqref{eq:orb} gives $|P_0(x,a)|=(2\pi)^{-1}e^{-|x-a|^2/4}$ and $g(a)=1/(2\pi)$. The normalized columns have an invertible Gram matrix $G$ by Seip's interpolation theorem \cite[Theorem~1.2]{Seip}. The Fock weight is $e^{-|z|^2/2}$, so the density condition is $1/\sigma<1/(2\pi)$. Weighted evaluation is bounded by the Gaussian Gram estimate and onto by interpolation, hence its adjoint is bounded below. To obtain exponential decay of $G^{-1/2}$, apply the power estimate of Section~\ref{sec:bridge} to $1-G/\norm G$, whose norm is strictly less than one. This supplies the family $(e_a)$ of Section~\ref{sec:make}. Quadratic lattice counts and \eqref{eq:series} give the required divergence.
+
+\paragraph{1. Attainment.}
+For which $\sigma>2\pi$ does a basis attain $\mathcal M_0(A_\sigma)$?
+The density bound of Gr\"ochenig and Malinnikova \cite[Lemma~2.1]{GM}, in the coordinates of Section~\ref{sec:landau}, requires $\sigma\geq2\pi$ for a finite bound. If completeness is omitted, the minimum exists for every $\sigma>2\pi$. At each fixed site the moment bound makes the tails uniformly small, and $\chi_L P_0$ is Hilbert--Schmidt by \eqref{eq:trace}. Diagonal extraction gives norm convergence at each site, preserving orthogonality, and the moment is lower semicontinuous. Completeness would require control of the sum over all sites. The majorant in \eqref{eq:tail} is infinite for every $R$ here. In \eqref{eq:rot} multiply all sines by the same arbitrarily small positive factor and adjust the cosines. The tail products still vanish, and the bound on $s_a^2 m_a(u)$ in Section~\ref{sec:make} makes the added weighted norm uniformly small. At factor zero every missing direction is lost.
+
+\paragraph{2. One profile.}
+Is $\mathcal M_0(A_\sigma)$ equal, for every $\sigma>2\pi$, to the infimum of $m_0(v)$ for $W=W_0$ over unit vectors $v\in\Ran P_0$ whose magnetic translates
+\[
+ e^{(z\overline a-\overline z a)/4}v(z-a),\qquad a\in A_\sigma ,
+\]
+are orthonormal, with no completeness requirement on the translates?
+Moscolari and Panati \cite[Section~4]{MP} exclude finite second moments for a basis generated by a single orbit. Here the translates cannot be complete even without a moment bound. Integrating the sum of squared moduli over one cell gives one by tiling, whereas \eqref{eq:orb} gives $\sigma/(2\pi)$ for a basis. The Gram orthogonalization commutes with magnetic translations up to phases, but assigning separate subsequences to the $f_m$ in Section~\ref{sec:make} loses that symmetry. As in Problem~1, the rotations give bases with costs arbitrarily close to that of the orthogonalized columns. They do not turn an arbitrary minimizing sequence into translates of a single profile.
+
+\paragraph{3. Lattice shape.}
+At each fixed $\sigma>2\pi$, does the equilateral triangular lattice uniquely minimize $\mathcal M_0(A)$ among lattices, up to rotations?
+For Gaussian sampling above critical density, Hou and Zhao \cite[Theorem~1.1]{HZ} obtain this optimal shape for the ratio of the sampling bounds. Here the density is below critical and the vectors may vary from site to site. By \eqref{eq:orb}, $|G_{ab}|=e^{-|a-b|^2/4}$. The absolute row sums in Section~\ref{sec:make} discard the phases of these overlaps. Even an exact evaluation of the moments after applying $G^{-1/2}$ would give only an upper bound. A comparison requires a lower bound for competing bases.
+
+\paragraph{4. Approach to critical density.}
+\leavevmode\phantomsection\label{d:excess}Let $0<\varepsilon<1$ be the relative excess of the cell area over $2\pi$. Does the limit
+\[
+ \lim_{\varepsilon\downarrow0}
+ \frac{\mathcal M_1(A_{2\pi(1+\varepsilon)})}{\log^2(1/\varepsilon)}
+\]
+exist in $(0,\infty)$, and what is its value?
+The difference between the trace density and the site density is $\varepsilon/(2\pi(1+\varepsilon))$. Multiplied by the area of a disk of radius $\varepsilon^{-1/2}$, this is of order one. If each dyadic shell up to this radius contributed order one to the second moment, the extra factor of order $k$ in $W_1$ on $2^k\leq r<2^{k+1}$, $k\geq1$, would give the proposed scale. The series in \eqref{eq:series} still diverges, but the Gram estimate degenerates. Seip's Theorem~1.2 excludes interpolation at equality. A uniform lower Gram bound would pass to the critical lattice on every finite set of coefficients. Thus the contraction factor in the inverse square root estimate tends to one, and the estimate gives no sharp rate for the moments.
+
+\paragraph{5. Recovering half the local trace.}
+Fix $A=A_{8\pi}$, $W=W_1$ and $\mathcal M_1(A)<D<\infty$. \leavevmode\phantomsection\label{d:recovery}For each basis $w=(w_a)$ with $\sup_a m_a(w_a)\leq D$ define
+\[
+ R_w(L)=\inf\left\{R\geq e:
+ \sum_{a\in A\cap\Lambda_R}\norm{\chi_L w_a}^2\geq L^2/\pi\right\}.
+\]
+What is the exact value, as a function of $D$, of
+$\inf_w\limsup_{L\to\infty} L^{-2}\log\log R_w(L)$?
+By \eqref{eq:orb} the target is half the trace, so completeness makes $R_w(L)$ finite. The distant coefficients in \cite[Lemma~2.2]{GM} are controlled by a summable tail for powers $s>1$ in one dimension. Here the tail has to be cut off. The sites in $\Lambda_{5L/4}$ contribute at most $25L^2/(32\pi)+O(L)$. For the remaining sites $|x-a|\geq c|a|$ on $\Lambda_L$. Thus the shell $2^k\leq|a|<2^{k+1}$ contributes at most $CD/k$ for $k\geq1$, as in Section~\ref{sec:obstruction}. Summing gives $\log\log R_w(L)\geq c L^2/D$ for large $L$. The block allocation before \eqref{eq:start} ensures divergence for each $f_m$. But \eqref{eq:start} postpones the first rotation until $W_1(|a|)\geq m_0(f_m)$, and the orthogonalization of the complement gives no bound on these starting radii in terms of $L$.
+
+\section*{Acknowledgments}
+The construction draws on Jean Bourgain's block argument, and the clean example uses his basis and Valentine Bargmann's transform. The flux calculation follows Giovanna Marcelli, Massimo Moscolari and Gianluca Panati and uses work of Alain Connes, Joseph Avron, Ruedi Seiler and Barry Simon. The obstruction uses Vincenzo Rossi and Gianluca Panati's truncation argument and the phase comparison of Alex Bols, Jeffrey Schenker and Jacob Shapiro. The converse uses Bols's lattice theorem. This research was carried out within the Math Brain program~\cite{MathBrainRepo,MathBrainPaper} and the Brain framework~\cite{BrainFramework}, a multi-agent research environment. Several OpenAI Codex agents and Claude agents took part; their work is described in the AI declaration.
+
+\section*{Funding}
+Supported by ERC 101041711, Simons, Convex Nexus Capital, ISF 2258/19, ISF 4101/25, and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Code and data availability}
+The scripts for the numerical checks and figures and the source of this paper are at \url{https://github.com/yspennstate/wannier-moment-integral-test}. The Math Brain program is described at \url{https://github.com/yspennstate/math-brain-public}. See also the \href{https://yspennstate.github.io/math-brain/}{Math Brain research atlas}.
+\section*{Competing interests}
+The author has a management role and holds equity in Convex Nexus Capital, which is included in the funding declaration above.
+\section*{AI declaration}
+OpenAI Codex (model \texttt{gpt-6.3-astra}, high reasoning effort) developed the integral test and its proof, produced the text and figures, audited and revised the manuscript in separate sessions, and formulated the open problems. Claude Sonnet 5.6 (Anthropic, \texttt{claude-sonnet-5-6}, high reasoning effort) checked the construction and the obstruction in separate sessions. No proof assistant was used. The author set the research direction. The author takes full responsibility for the content of the paper.
+\begin{thebibliography}{99}
+\bibitem{ASS} J. E. Avron, R. Seiler and B. Simon,
+\href{https://doi.org/10.1007/BF02102644}{Charge deficiency, charge transport and comparison of dimensions},
+\emph{Comm. Math. Phys.} \textbf{159} (1994), 399--422.
+\bibitem{Barg} V. Bargmann,
+\href{https://doi.org/10.1002/cpa.3160140303}{On a Hilbert space of analytic functions and an associated integral transform, Part I},
+\emph{Comm. Pure Appl. Math.} \textbf{14} (1961), 187--214.
+\bibitem{BP} J. J. Benedetto and A. M. Powell,
+\href{https://www.math.umd.edu/~jjb/general_all_pq_revised.pdf}{A $(p,q)$ version of Bourgain's theorem},
+\emph{Trans. Amer. Math. Soc.} \textbf{358} (2006), 2489--2505.
+\bibitem{Bols} A. Bols,
+\href{https://arxiv.org/abs/2610.08278}{Localization dichotomy for Hall insulators on the lattice},
+arXiv:2610.08278 (2026).
+\bibitem{BSS} A. Bols, J. Schenker and J. Shapiro,
+\href{https://doi.org/10.1007/s00220-022-04511-w}{Fredholm homotopies for strongly-disordered 2D insulators},
+\emph{Comm. Math. Phys.} \textbf{397} (2023), 1163--1190.
+\bibitem{Bou} J. Bourgain,
+\href{https://doi.org/10.1016/0022-1236(88)90033-X}{A remark on the uncertainty principle for Hilbertian basis},
+\emph{J. Funct. Anal.} \textbf{79} (1988), 136--143.
+\bibitem{BrainFramework}
+Y.~Shmalo, \emph{Brain Framework: description of the method}, 2026. \url{https://github.com/yspennstate/brain-framework-public}.
+\bibitem{Con} A. Connes,
+\href{https://doi.org/10.1007/BF02698807}{Non-commutative differential geometry},
+\emph{Publ. Math. IHÉS} \textbf{62} (1985), 41--144.
+\bibitem{GM} K. Gröchenig and E. Malinnikova,
+\href{https://doi.org/10.4171/rmi/715}{Phase space localization of Riesz bases for $L^2(\R^d)$},
+\emph{Rev. Mat. Iberoam.} \textbf{29} (2013), 115--134.
+\bibitem{HW} D. Huang and B. Wu,
+\href{https://arxiv.org/abs/2606.02675}{Theory of quantum phase space: foundations and applications},
+arXiv:2606.02675 (2026).
+\bibitem{HZ} S. Hou and L. Zhao,
+\href{https://arxiv.org/abs/2612.20081}{Optimal lattice sampling in the Fock space},
+arXiv:2612.20081 (2026).
+\bibitem{LMZ} R. Liu, X. Ma and Y. Zheng,
+\href{https://arxiv.org/abs/2606.19800}{Full Gabor frames, its existence problem, and a non-uniform Balian--Low type theorem},
+arXiv:2606.19800 (2026).
+\bibitem{LS24} J. Lu and K. D. Stubbs,
+\href{https://doi.org/10.1007/s00023-024-01444-z}{Algebraic localization of Wannier functions implies Chern triviality in non-periodic insulators},
+\emph{Ann. Henri Poincaré} \textbf{25} (2024), 3911--3926.
+\bibitem{LS} J. Lu and K. D. Stubbs,
+\href{https://doi.org/10.1007/s00205-026-02242-z}{Algebraic localization implies exponential localization in non-periodic insulators},
+\emph{Arch. Ration. Mech. Anal.} \textbf{250} (2026), article 90.
+\bibitem{MathBrainPaper}
+Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, November 2026. \url{https://doi.org/10.5281/zenodo.24156239}.
+\bibitem{MathBrainRepo}
+Y.~Shmalo, \emph{Math Brain: description of the method}, 2026. \url{https://github.com/yspennstate/math-brain-public}.
+\bibitem{MMP} G. Marcelli, M. Moscolari and G. Panati,
+\href{https://doi.org/10.1007/s00023-022-01232-7}{Localization of generalized Wannier bases implies Chern triviality in non-periodic insulators},
+\emph{Ann. Henri Poincaré} \textbf{24} (2023), 895--930. \href{https://arxiv.org/abs/2012.14407v2}{arXiv:2012.14407v2}.
+\bibitem{MP} M. Moscolari and G. Panati,
+\href{https://doi.org/10.1007/s10440-019-00247-3}{Symmetry and localization for magnetic Schrödinger operators: Landau levels, Gabor frames and all that},
+\href{https://arxiv.org/abs/1902.02101}{arXiv:1902.02101} (2019).
+\bibitem{RP} V. Rossi and G. Panati,
+\href{https://arxiv.org/abs/2407.14235}{Algebraic localization of generalized Wannier bases implies Roe triviality in any dimension},
+arXiv:2407.14235 (2024).
+\bibitem{Seip} K. Seip,
+\href{https://arxiv.org/abs/math/9204238}{Density theorems for sampling and interpolation in the Bargmann--Fock space},
+\emph{Bull. Amer. Math. Soc. (N.S.)} \textbf{26} (1992), 322--328.
+\bibitem{Zak} J. Zak,
+\href{https://doi.org/10.1103/PhysRevLett.79.533}{Balian--Low theorem for Landau levels},
+\emph{Phys. Rev. Lett.} \textbf{79} (1997), 533.
+\end{thebibliography}
+
+\clearpage
+\appendix
+\section*{Table of notation}\label{notation}
+\small
+\renewcommand{\arraystretch}{1.28}
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.238\linewidth}>{\raggedright\arraybackslash}p{.40\linewidth}cl@{}}
+\toprule Symbol&Meaning&Section&Definition\\\midrule
+\endfirsthead
+\toprule Symbol&Meaning&Section&Definition\\\midrule
+\endhead
+\bottomrule\endfoot
+$P,P^*,\Ran P$ & Projection, adjoint and range on planar $L^2$ & \mbox{\S\ref{sec:test}} & \mbox{\hyperref[d:kernel]{Kernel, p.~\pageref*{d:kernel}}}\\
+$L^2(\R)$ & Square-integrable functions on the line & \mbox{\S\ref{sec:test}} & \mbox{\hyperref[d:line]{Line, p.~\pageref*{d:line}}}\\
+$L^2(\R^2)$ & Square-integrable functions on the plane & \mbox{\S\ref{sec:test}} & \mbox{\hyperref[d:kernel]{Plane, p.~\pageref*{d:kernel}}}\\
+$x,y$ & Points in the plane & \mbox{\S\ref{sec:test}} & \mbox{\hyperref[d:kernel]{Kernel, p.~\pageref*{d:kernel}}}\\
+$M$ & Uniform kernel prefactor & \mbox{\S\ref{sec:test}} & \mbox{\hyperref[d:kernel]{Kernel, p.~\pageref*{d:kernel}}}\\
+$\mu$ & Kernel decay rate & \mbox{\S\ref{sec:test}} & \mbox{\hyperref[d:kernel]{Kernel, p.~\pageref*{d:kernel}}}\\
+$W$ & Finite nondecreasing unbounded radial weight & \mbox{\S\ref{sec:test}} & \mbox{\hyperref[d:moment]{Moments, p.~\pageref*{d:moment}}}\\
+$r$ & Distance from a center & \mbox{\S\ref{sec:test}} & \mbox{\hyperref[d:moment]{Moments, p.~\pageref*{d:moment}}}\\
+$D_0$ & Doubling constant at radii at least one & \mbox{\S\ref{sec:test}} & \mbox{\hyperref[d:moment]{Moments, p.~\pageref*{d:moment}}}\\
+$I_W$ & Radial integral of the reciprocal weight & \mbox{\S\ref{sec:test}} & \mbox{\hyperref[d:moment]{Moments, p.~\pageref*{d:moment}}}\\
+$\dd x,\dd r$ & Lebesgue area and radial differential & \mbox{\S\ref{sec:test}} & \mbox{\hyperref[d:moment]{Moments, p.~\pageref*{d:moment}}}\\
+$a$ & Center for a single moment & \mbox{\S\ref{sec:test}} & \mbox{\hyperref[d:moment]{Moments, p.~\pageref*{d:moment}}}\\
+$v,m_a(v)$ & Vector and its weighted squared norm & \mbox{\S\ref{sec:test}} & \mbox{\hyperref[d:moment]{Moments, p.~\pageref*{d:moment}}}\\
+$J,j$ & Basis index set and label & \mbox{\S\ref{sec:test}} & \mbox{\hyperref[d:basis]{Basis, p.~\pageref*{d:basis}}}\\
+$w_j,a_j$ & Basis vector and assigned center & \mbox{\S\ref{sec:test}} & \mbox{\hyperref[d:basis]{Basis, p.~\pageref*{d:basis}}}\\
+$D$ & Common bound on centered moments & \mbox{\S\ref{sec:test}} & \mbox{\hyperref[d:basis]{Basis, p.~\pageref*{d:basis}}}\\
+$X$ & First coordinate multiplier & \mbox{\S\ref{sec:test}} & \mbox{\hyperref[d:marker]{Marker, p.~\pageref*{d:marker}}}\\
+$Y$ & Second coordinate multiplier & \mbox{\S\ref{sec:test}} & \mbox{\hyperref[d:marker]{Marker, p.~\pageref*{d:marker}}}\\
+$A,B,[A,B]$ & Operators and their commutator & \mbox{\S\ref{sec:test}} & \mbox{\hyperref[d:marker]{Marker, p.~\pageref*{d:marker}}}\\
+$B_P$ & Operator in the local trace formula & \mbox{\S\ref{sec:test}} & \mbox{\hyperref[d:marker]{Marker, p.~\pageref*{d:marker}}}\\
+$C(P),\Tr$ & Chern marker and operator trace & \mbox{\S\ref{sec:test}} & \mbox{\hyperref[d:marker]{Marker, p.~\pageref*{d:marker}}}\\
+$\Lambda_L,L$ & Square and its half-side & \mbox{\S\ref{sec:test}} & \mbox{\hyperref[d:square]{Square, p.~\pageref*{d:square}}}\\
+$\chi_L$ & Indicator of the square & \mbox{\S\ref{sec:test}} & \mbox{\hyperref[d:square]{Square, p.~\pageref*{d:square}}}\\
+$E$ & Measurable set for an indicator & \mbox{\S\ref{sec:test}} & \mbox{\hyperref[d:marker]{Square, p.~\pageref*{d:marker}}}\\
+$\mathbf{1}_E$ & Indicator function of that set & \mbox{\S\ref{sec:test}} & \mbox{\hyperref[d:marker]{Square, p.~\pageref*{d:marker}}}\\
+$W_p$ & Weight with a logarithmic factor & \mbox{\S\ref{sec:test}} & \mbox{\hyperref[d:powers]{Weights, p.~\pageref*{d:powers}}}\\
+$p,s$ & Logarithmic and bracket exponents & \mbox{\S\ref{sec:test}} & \mbox{\hyperref[d:powers]{Weights, p.~\pageref*{d:powers}}}\\
+$\log,e$ & Natural logarithm and its base & \mbox{\S\ref{sec:test}} & \mbox{\hyperref[d:powers]{Weights, p.~\pageref*{d:powers}}}\\
+$\gamma,\langle r\rangle$ & Exponential rate and Japanese bracket & \mbox{\S\ref{sec:test}} & \mbox{\hyperref[d:exp]{Dichotomy, p.~\pageref*{d:exp}}}\\
+$s_*$ & Proposed threshold exponent & \mbox{\S\ref{sec:test}} & \mbox{\hyperref[d:threshold]{Threshold, p.~\pageref*{d:threshold}}}\\
+$c,C,C'$ & Positive constants in estimates & \mbox{\S\ref{sec:make}} & \mbox{\hyperref[d:constants]{Bounds, p.~\pageref*{d:constants}}}\\
+$\mathrm{HS}$ & Hilbert--Schmidt norm subscript & \mbox{\S\ref{sec:make}} & \mbox{\hyperref[d:trace]{Local trace, p.~\pageref*{d:trace}}}\\
+$g,\delta$ & Squared column norm and selection threshold & \mbox{\S\ref{sec:make}} & \mbox{\hyperref[d:columns]{Columns, p.~\pageref*{d:columns}}}\\
+$A$ & Separated set of sites & \mbox{\S\ref{sec:make}} & \mbox{\hyperref[d:packing]{Packing, p.~\pageref*{d:packing}}}\\
+$R$ & Minimum separation & \mbox{\S\ref{sec:make}} & \mbox{\hyperref[d:packing]{Packing, p.~\pageref*{d:packing}}}\\
+$\#,t,c_R,C_R$ & Cardinality, radius and count bounds & \mbox{\S\ref{sec:make}} & \mbox{\hyperref[d:count]{Packing, p.~\pageref*{d:count}}}\\
+$v_a,a$ & Normalized column and its label & \mbox{\S\ref{sec:make}} & \mbox{\hyperref[d:gram]{Gram matrix, p.~\pageref*{d:gram}}}\\
+$G_{ab},b$ & Gram matrix entry and second label & \mbox{\S\ref{sec:make}} & \mbox{\hyperref[d:gram]{Gram matrix, p.~\pageref*{d:gram}}}\\
+$e_a$ & Orthonormalized column & \mbox{\S\ref{sec:make}} & \mbox{\hyperref[d:family]{Family, p.~\pageref*{d:family}}}\\
+$\nu$ & Decay rate after orthonormalization & \mbox{\S\ref{sec:make}} & \mbox{\hyperref[d:family]{Family, p.~\pageref*{d:family}}}\\
+$S$ & Projection onto the closed span & \mbox{\S\ref{sec:make}} & \mbox{\hyperref[d:family]{Family, p.~\pageref*{d:family}}}\\
+$f_m,m$ & Complement vector and label & \mbox{\S\ref{sec:make}} & \mbox{\hyperref[d:complement]{Complement, p.~\pageref*{d:complement}}}\\
+$b,n$ & Annulus ratio and shell or round number & \mbox{\S\ref{sec:make}} & \mbox{\hyperref[d:annuli]{Annuli, p.~\pageref*{d:annuli}}}\\
+$s_a,c_a$ & Sine and cosine of rotation & \mbox{\S\ref{sec:make}} & \mbox{\hyperref[d:rotation]{Rotation, p.~\pageref*{d:rotation}}}\\
+$w_a$ & Output at the current center & \mbox{\S\ref{sec:make}} & \mbox{\hyperref[d:rotation]{Rotation, p.~\pageref*{d:rotation}}}\\
+$u,u'$ & Residual before and after rotation & \mbox{\S\ref{sec:make}} & \mbox{\hyperref[d:rotation]{Rotation, p.~\pageref*{d:rotation}}}\\
+$N,j,\lambda$ & Block length, step and common coefficient of the missing vector & \mbox{\S\ref{sec:make}} & \mbox{\hyperref[d:finite]{Block, p.~\pageref*{d:finite}}}\\
+$d,r$ & Earlier center and current radius & \mbox{\S\ref{sec:make}} & \mbox{\hyperref[d:cost]{Moment bound, p.~\pageref*{d:cost}}}\\
+$\C,a$ & Complex plane and flux point & \mbox{\S\ref{sec:flux}} & \mbox{\hyperref[d:phase]{Phase, p.~\pageref*{d:phase}}}\\
+$F_a$ & Unit phase winding about the flux & \mbox{\S\ref{sec:flux}} & \mbox{\hyperref[d:phase]{Phase, p.~\pageref*{d:phase}}}\\
+$T_a$ & Phase compressed to the range & \mbox{\S\ref{sec:flux}} & \mbox{\hyperref[d:phase]{Phase, p.~\pageref*{d:phase}}}\\
+$Q_a,D_a,\ind,\ker$ & Conjugated projection, difference, index and null space & \mbox{\S\ref{sec:flux}} & \mbox{\hyperref[d:phase]{Index, p.~\pageref*{d:phase}}}\\
+$\Z^2,E_n,n$ & Integer lattice, unit cell and label & \mbox{\S\ref{sec:flux}} & \mbox{\hyperref[d:blocks]{Cells, p.~\pageref*{d:blocks}}}\\
+$h$ & Displacement between cells & \mbox{\S\ref{sec:flux}} & \mbox{\hyperref[d:blocks]{Cells, p.~\pageref*{d:blocks}}}\\
+$\mathcal S_3$ & Schatten class of order three & \mbox{\S\ref{sec:flux}} & \mbox{\hyperref[d:schatten]{Blocks, p.~\pageref*{d:schatten}}}\\
+$x,y,z,r,t,\wedge$ & Vertices, two edge vectors and oriented determinant & \mbox{\S\ref{sec:flux}} & \mbox{\hyperref[d:triangle]{Triangle, p.~\pageref*{d:triangle}}}\\
+$K_a,\mathrm{cyc}$ & Phase product and cyclic order & \mbox{\S\ref{sec:flux}} & \mbox{\hyperref[d:triangle]{Triangle, p.~\pageref*{d:triangle}}}\\
+$\nabla_a$ & Gradient in the flux point & \mbox{\S\ref{sec:flux}} & \mbox{\hyperref[d:stokes]{Gradient, p.~\pageref*{d:stokes}}}\\
+$R,n$ & Circle radius and radial unit vector & \mbox{\S\ref{sec:flux}} & \mbox{\hyperref[d:stokes]{Boundary, p.~\pageref*{d:stokes}}}\\
+$b$ & Displacement of flux from first vertex & \mbox{\S\ref{sec:flux}} & \mbox{\hyperref[d:average]{Averaging, p.~\pageref*{d:average}}}\\
+$d,R$ & Enlargement distance and cutoff radius & \mbox{\S\ref{sec:obstruction}} & \mbox{\hyperref[d:tail]{Tail, p.~\pageref*{d:tail}}}\\
+$H(R)$ & Uniform reciprocal tail sum & \mbox{\S\ref{sec:obstruction}} & \mbox{\hyperref[d:tail]{Tail, p.~\pageref*{d:tail}}}\\
+$k$ & Dyadic shell index & \mbox{\S\ref{sec:obstruction}} & \mbox{\hyperref[d:dyadic]{Shells, p.~\pageref*{d:dyadic}}}\\
+$U,U_R$ & Synthesis and its truncation & \mbox{\S\ref{sec:obstruction}} & \mbox{\hyperref[d:synthesis]{Truncation, p.~\pageref*{d:synthesis}}}\\
+$\alpha$ & Finitely supported coefficient sequence & \mbox{\S\ref{sec:obstruction}} & \mbox{\hyperref[d:synthesis]{Truncation, p.~\pageref*{d:synthesis}}}\\
+$V_a,\diag$ & Phase on centers and diagonal operator & \mbox{\S\ref{sec:obstruction}} & \mbox{\hyperref[d:diagonal]{Comparison, p.~\pageref*{d:diagonal}}}\\
+$H_\tau,V$ & Hamiltonian and potential & \mbox{\S\ref{sec:landau}} & \mbox{\hyperref[d:model]{Hamiltonian, p.~\pageref*{d:model}}}\\
+$\tau$ & Electric coupling & \mbox{\S\ref{sec:landau}} & \mbox{\hyperref[d:model]{Hamiltonian, p.~\pageref*{d:model}}}\\
+$\nabla,x_1,x_2$ & Gradient and planar coordinates & \mbox{\S\ref{sec:landau}} & \mbox{\hyperref[d:model]{Hamiltonian, p.~\pageref*{d:model}}}\\
+$P_\tau,\zeta$ & Island projection and spectral parameter & \mbox{\S\ref{sec:landau}} & \mbox{\hyperref[d:spectrum]{Spectrum, p.~\pageref*{d:spectrum}}}\\
+$z,\partial_{\overline z}$ & Complex coordinate and antiholomorphic derivative & \mbox{\S\ref{sec:landau}} & \mbox{\hyperref[d:orb]{Orbitals, p.~\pageref*{d:orb}}}\\
+$\phi_n,n$ & Normalized orbital and angular degree & \mbox{\S\ref{sec:landau}} & \mbox{\hyperref[d:orb]{Orbitals, p.~\pageref*{d:orb}}}\\
+$\beta_n,\Gamma$ & Shift coefficient and gamma function & \mbox{\S\ref{sec:landau}} & \mbox{\hyperref[d:shift]{Shift, p.~\pageref*{d:shift}}}\\
+$f,\widehat f,h,t$ & Input, Fourier transform, Gaussian and real variable & \mbox{\S\ref{sec:landau}} & \mbox{\hyperref[d:barg]{Transform, p.~\pageref*{d:barg}}}\\
+$S_h$ & Window transform with Gaussian window & \mbox{\S\ref{sec:landau}} & \mbox{\hyperref[d:barg]{Transform, p.~\pageref*{d:barg}}}\\
+$\mathcal B,u,v$ & Bargmann map, position and frequency & \mbox{\S\ref{sec:landau}} & \mbox{\hyperref[d:barg]{Transform, p.~\pageref*{d:barg}}}\\
+$\xi,*$ & Dual variable and convolution & \mbox{\S\ref{sec:landau}} & \mbox{\hyperref[d:dual]{Dual variable, p.~\pageref*{d:dual}}}\\
+$u_0,v_0$ & Position and frequency centers & \mbox{\S\ref{sec:landau}} & \mbox{\hyperref[d:centers]{Centers, p.~\pageref*{d:centers}}}\\
+$N,J_N,E,m,n$ & Cell dimension, coefficient map, retained projection and cell labels & \mbox{\S\ref{sec:bridge}} & \mbox{\hyperref[d:cells]{Cell maps, p.~\pageref*{d:cells}}}\\
+$K,A_0,Q$ & Discarded compression, partial isometry and lattice projection & \mbox{\S\ref{sec:bridge}} & \mbox{\hyperref[d:polar]{Isometry, p.~\pageref*{d:polar}}}\\
+$\eta,M_0$ & Block decay exponent and weighted norm bound & \mbox{\S\ref{sec:bridge}} & \mbox{\hyperref[d:interpolate]{Block decay, p.~\pageref*{d:interpolate}}}\\
+$\theta,j$ & Interpolation parameter and power & \mbox{\S\ref{sec:bridge}} & \mbox{\hyperref[d:interpolate]{Block decay, p.~\pageref*{d:interpolate}}}\\
+$F_a^{\mathrm{lat}}$ & Lattice phase at flux point $a$ & \mbox{\S\ref{sec:bridge}} & \mbox{\hyperref[d:lattice]{Transfer, p.~\pageref*{d:lattice}}}\\
+$v_j(m),a_j,c'$ & Lattice component, center and rate after transfer & \mbox{\S\ref{sec:bridge}} & \mbox{\hyperref[d:pull]{Pullback, p.~\pageref*{d:pull}}}\\
+$\sigma,A_\sigma$ & Cell area and square lattice of that area & \mbox{\S\ref{sec:scope}} & \mbox{\hyperref[d:area-lattice]{Lattice, p.~\pageref*{d:area-lattice}}}\\
+$\mathcal M_p(A)$ & Infimum of the uniform $W_p$ bound on a prescribed lattice & \mbox{\S\ref{sec:scope}} & \mbox{\hyperref[d:optimum]{Infimum, p.~\pageref*{d:optimum}}}\\
+$\varepsilon$ & Relative excess of cell area over $2\pi$ & \mbox{\S\ref{sec:scope}} & \mbox{\hyperref[d:excess]{Excess, p.~\pageref*{d:excess}}}\\
+$w,R_w(L)$ & Basis and half-side needed for half the local trace & \mbox{\S\ref{sec:scope}} & \mbox{\hyperref[d:recovery]{Recovery, p.~\pageref*{d:recovery}}}\\
+\end{longtable}
+\end{document}
