@@ -8,6 +8,8 @@ We characterize the radial moments attainable by orthonormal bases of the range 
 
 Paper: [wannier-moment-integral-test.pdf](wannier-moment-integral-test.pdf) · source: [wannier-moment-integral-test.tex](wannier-moment-integral-test.tex)
 
+DOI: [10.5281/zenodo.25652452](https://doi.org/10.5281/zenodo.25652452)
+
 ## Reproducing the figures
 
 `figures.py` draws every figure into `figures/`. It needs NumPy, SciPy and Matplotlib.
